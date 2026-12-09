@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Find a Culver's restaurant",
+        "description": "Enter a five-digit US ZIP code to find Culver's restaurants within 15 miles.",
+        "data": {
+          "zip_code": "ZIP code"
+        }
+      },
+      "restaurant": {
+        "title": "Choose a Culver's restaurant",
+        "description": "Select a location near {zip_code}. Distances are straight-line miles from the center of the ZIP code.",
+        "data": {
+          "location": "Restaurant"
+        }
+      }
+    },
+    "error": {
+      "invalid_zip": "Enter a five-digit US ZIP code.",
+      "zip_not_found": "That ZIP code could not be found. Try another ZIP code.",
+      "zip_unavailable": "The ZIP code lookup is temporarily unavailable. Try again later.",
+      "locator_unavailable": "Could not load nearby restaurants from Culver's. Try again later.",
+      "no_restaurants": "No Culver's restaurants were found within 15 miles. Try another ZIP code.",
+      "all_configured": "All restaurants found near this ZIP code are already configured. Try another ZIP code.",
+      "invalid_restaurant": "Select a restaurant from the list.",
+      "location_not_found": "Culver's did not return a forecast page for that restaurant.",
+      "cannot_connect": "Could not fetch the restaurant schedule. Try again later.",
+      "no_forecast": "Culver's returned no readable upcoming flavors for this restaurant."
+    },
+    "abort": {
+      "already_configured": "This restaurant is already configured.",
+      "already_in_progress": "This restaurant is already being configured.",
+      "invalid_location": "The YAML location is not a Culver's restaurant URL or slug."
+    }
+  }
+}

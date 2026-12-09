@@ -1,0 +1,14 @@
+{
+  "domain": "culvers_fotd",
+  "name": "Culver's Flavor of the Day",
+  "codeowners": ["alexbreezy92"],
+  "config_flow": true,
+  "documentation": "https://github.com/alexbreezy92/culvers_fotd#readme",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/alexbreezy92/culvers_fotd/issues",
+  "requirements": [
+    "beautifulsoup4>=4.12.3"
+  ],
+  "version": "1.1.1"
+}
