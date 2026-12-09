@@ -8,7 +8,7 @@ This is an unofficial, community-developed Home Assistant integration. It is not
 
 ## Install and add a restaurant
 
-For a local install, copy the inner `custom_components/culvers_fotd` folder into the `custom_components` directory next to Home Assistant's `configuration.yaml`. Verify that both `custom_components/culvers_fotd/manifest.json` and `custom_components/culvers_fotd/config_flow.py` are present there, then restart Home Assistant. For a HACS install once this repository is hosted, add the repository under **HACS → Custom repositories** with the **Integration** type, download it, and restart.
+For a local install, copy the inner `custom_components/culvers_fotd` folder into the `custom_components` directory next to Home Assistant's `configuration.yaml`. Verify that both `custom_components/culvers_fotd/manifest.json` and `custom_components/culvers_fotd/config_flow.py` are present there, then restart Home Assistant. For a HACS install, add the repository under **HACS → Custom repositories** with the **Integration** type, download it, and restart.
 
 1. In Home Assistant, open **Settings → Devices & services → Add integration** and select **Culver's Flavor of the Day**.
 2. Enter a five-digit US ZIP code.
@@ -28,3 +28,32 @@ The integration saves each restaurant's date-to-flavor schedule and flavor metad
 
 The calendar contains only dates Culver's publishes that the integration can read. It can include both the current and next month when those dates are available. During an outage previously cached dates remain usable. The integration slows its requests after a failed refresh and waits at least 24 hours after a rate-limit response.
 
+## Example Usage
+This is an entity badge that I would recommend for your dashboard. It shows a preview picture of the Flavor of the Day. It also sets a tap action that shows the full picture and the description of the custard. This does require the [HACS Browser Mod Integration](https://github.com/thomasloven/hass-browser_mod) to work. Remember to swap out the example entity for your own.
+```
+type: entity
+show_name: false
+show_state: true
+show_icon: true
+color: light-blue
+icon: mdi:ice-cream
+show_entity_picture: true
+entity: sensor.YOUR_ENTITY
+tap_action:
+  action: fire-dom-event
+  browser_mod:
+    service: browser_mod.popup
+    data:
+      title: Flavor of the Day
+      content:
+        type: markdown
+        content: >
+          {% set sensor =
+          'sensor.YOUR_ENTITY'
+          %}
+          <center>
+            <img src="{{ state_attr(sensor, 'entity_picture') }}" width="200">
+            <h2>{{ states(sensor) }}</h2>
+            {{ state_attr(sensor, 'description') }}
+          </center>
+```
