@@ -20,8 +20,6 @@ During setup, Zippopotam.us resolves the ZIP code and Culver's locator finds res
 
 Each restaurant appears as a device with **Today's Flavor of the Day**, **Tomorrow's Flavor of the Day**, and **Flavor Forecast**. The sensors expose the food name, date, description, and image URL. Home Assistant can display the image as the entity picture. Open the **Calendar** panel to see the published dates the integration was able to read. If a date is missing, its sensor reports **Unknown**.
 
-Older YAML entries are imported on startup. Once you see the restaurant under **Devices & services**, you can remove its old YAML. If an automation uses the original sensor entity ID, update it to use the new Today sensor or rename the new sensor to match.
-
 ## Refresh and storage
 
 The integration saves each restaurant's date-to-flavor schedule and flavor metadata in Home Assistant's persistent storage. On a normal refresh it fetches the restaurant page about once every 24 hours. If the page omits descriptions or images, it may fetch up to two detail pages per daily refresh and save those results for reuse. The sensors roll over at midnight using Home Assistant's configured time zone. Displaying a picture in a dashboard can cause the client to fetch that image from Culver's CDN.
