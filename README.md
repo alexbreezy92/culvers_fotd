@@ -57,3 +57,4 @@ tap_action:
             {{ state_attr(sensor, 'description') }}
           </center>
 ```
+![Example Usage Demo Photo #1](example_usage_demo_picture.png.png)
